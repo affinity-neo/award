@@ -304,7 +304,7 @@ function certSVG(){
  let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+CW+' '+CH+'"><g transform="translate(0 '+CH+') scale(1 -1)">';
  CERT_STATIC.forEach(p=>s+='<path d="'+p.d+'" fill="'+p.c+'"'+(p.eo?' fill-rule="evenodd"':'')+'/>');
  s+='</g>';
- certLines().forEach(L=>{s+='<text x="'+R(L.x)+'" y="'+R(CH-L.base)+'" font-size="'+R(L.size)+'" style="font-family:'+L.sp.f.replace(/"/g,"'")+(L.sp.w?';font-weight:'+L.sp.w:'')+'">'+esc(L.t)+'</text>';});
+ certLines().forEach(L=>{const thin=L.sp===SP.script?';stroke:#fff;stroke-width:.45;stroke-linejoin:round;paint-order:stroke fill':'';s+='<text x="'+R(L.x)+'" y="'+R(CH-L.base)+'" font-size="'+R(L.size)+'" style="font-family:'+L.sp.f.replace(/"/g,"'")+(L.sp.w?';font-weight:'+L.sp.w:'')+thin+'">'+esc(L.t)+'</text>';});
  return s+'</svg>';}
 function checkC(){
  if(!certFontOK||!ccal)return{warn:['Cinzel / PT Serif Caption 폰트를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.'],block:true};
