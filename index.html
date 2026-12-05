@@ -6,11 +6,11 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261128-award">
 <link rel="shortcut icon" href="./favicon.svg?v=20261128-award">
 <title>상장 / 상패 제작</title>
+<link rel="stylesheet" href="https://use.typekit.net/gaf6dav.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cinzel:wght@600&family=PT+Serif+Caption&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"SnellRegular";src:local("SnellRoundhand"),local("Snell Roundhand");font-weight:200;font-style:normal}
 :root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--ink:#22252d;--mute:#6f7684;--line:#dfe2e8;--acc:#3959ea;--acc-h:#2c48cc;--seg:#e6e8ef;--ok:#3fb254;--ok-ink:#1c7a35;--ok-bg:#e2f5e6;--ok-line:#7dcb8c;--warn:#9a5b13;--bad:#c23b3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
@@ -278,7 +278,7 @@ function init(){
 
 /* ---------- 상장 (A4 가로) ---------- */
 const CW=841.89,CH=595.276,C={course:0,dd:now.getDate(),dm:now.getMonth()+1,dy:now.getFullYear()};
-const SP={title:{f:'Cinzel',w:'600'},body:{f:'"PT Serif Caption"',w:''},script:{f:'"SnellRegular"',w:'200'}};
+const SP={title:{f:'Cinzel',w:'600'},body:{f:'"PT Serif Caption"',w:''},script:{f:'"snell-roundhand-lt-std"',w:'400'}};
 const fs=(sp,px)=>(sp.w?sp.w+' ':'')+px+'px '+sp.f;
 /* 샘플 EPS(Ihan Park)에서 잰 글자 폭 · 기준선 · 가운데 */
 const CORIG={title:['ART BOOK COURSE',132.78],name:['Ihan Park',244.99],date:['11. 05. 2026',112.53],
@@ -287,13 +287,12 @@ const CPOS={title:[403.75,420.95],name:[341.5,419.5],date:[175.7,242.52],b:[[289
 function inkBox(s,sp,size){mc.font=fs(sp,size*20);const m=mc.measureText(s);return[m.actualBoundingBoxLeft/20,m.actualBoundingBoxRight/20];}
 const cinkW=(s,sp)=>{const[a,b]=inkBox(s,sp,100);return a+b;};
 const hasFont=n=>{const t='Abcdefghijklmnop 0123';mc.font='72px monospace';const a=mc.measureText(t).width;mc.font='72px "'+n+'", monospace';return mc.measureText(t).width!==a;};
-/* Snell Roundhand 일반(Regular) 사용. 없으면 일부러 확연히 다른 폰트로 표시 */
+/* Adobe Fonts의 Snell Roundhand LT Std Regular (Scr)만 사용 */
 async function pickScript(){
-  let r=[];try{r=await document.fonts.load('200 100px "SnellRegular"','Abc');}catch(e){}
-  if(r.length)SP.script.f='"SnellRegular"';
-  else if(hasFont('Snell Roundhand'))SP.script.f='"Snell Roundhand"';
-  else{try{await document.fonts.load('400 100px "Press Start 2P"','Abc');}catch(e){}return;}
-  snellOK=true;}
+  let r=[];try{r=await document.fonts.load('400 100px "snell-roundhand-lt-std"','Abc');}catch(e){}
+  if(r.length){SP.script.f='"snell-roundhand-lt-std"';snellOK=true;}
+  else{snellOK=false;}
+}
 function certCalibrate(){const sz=([s,w],sp)=>w*100/cinkW(s,sp);
  return{title:sz(CORIG.title,SP.title),name:sz(CORIG.name,SP.script),date:sz(CORIG.date,SP.script),body:CORIG.body.reduce((a,b)=>a+sz(b,SP.body),0)/3};}
 function certLines(){
