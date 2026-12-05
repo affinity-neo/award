@@ -8,7 +8,7 @@
 <title>상장 / 상패 제작</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cinzel:wght@700&family=PT+Serif+Caption&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cinzel:wght@600&family=PT+Serif+Caption&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"SnellRegular";src:local("SnellRoundhand"),local("Snell Roundhand");font-weight:400;font-style:normal}
 :root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--ink:#22252d;--mute:#6f7684;--line:#dfe2e8;--acc:#3959ea;--acc-h:#2c48cc;--seg:#e6e8ef;--ok:#3fb254;--ok-ink:#1c7a35;--ok-bg:#e2f5e6;--ok-line:#7dcb8c;--warn:#9a5b13;--bad:#c23b3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -278,7 +278,7 @@ function init(){
 
 /* ---------- 상장 (A4 가로) ---------- */
 const CW=841.89,CH=595.276,C={course:0,dd:now.getDate(),dm:now.getMonth()+1,dy:now.getFullYear()};
-const SP={title:{f:'Cinzel',w:'700'},body:{f:'"PT Serif Caption"',w:''},script:{f:'"Press Start 2P",monospace',w:'400'}};
+const SP={title:{f:'Cinzel',w:'600'},body:{f:'"PT Serif Caption"',w:''},script:{f:'"SnellRegular"',w:'400'}};
 const fs=(sp,px)=>(sp.w?sp.w+' ':'')+px+'px '+sp.f;
 /* 샘플 EPS(Ihan Park)에서 잰 글자 폭 · 기준선 · 가운데 */
 const CORIG={title:['ART BOOK COURSE',132.78],name:['Ihan Park',244.99],date:['11. 05. 2026',112.53],
